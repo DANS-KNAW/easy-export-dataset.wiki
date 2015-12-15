@@ -16,9 +16,10 @@ Each command has a `--help` option, the same information and more is available i
 - The value to use for `MM` is logged by the ingest command.
 - update-solr makes the new dataset appear in search results, update-fs-rdb makes the files visible.
 
-The export command logs warnings with user-ids. These ids may not exist in the receiving repository. Either hack these values by replacing them with ids in the receiving repository or create users with these ids. Some of these user ids may be logged at the start of the export that rolled off your screen. You can retrieve them from the daily log file. Note that this log file also includes results from previous sessions on the same day, in that case your might want to drop the filters (sed strips the timestamps) from the following command:
+The export command logs warnings with user-ids. These ids may not exist in the receiving repository. Either hack these values by replacing them with ids in the receiving repository or create users with these ids. Some of these user ids may be logged at the start of the export that rolled off your screen. You can retrieve them from the daily log file. Note that this log file also includes results from previous sessions on the same day, in that case your might want to drop the filters (sed strips the timestamps, with timestamps sort and uniq make no sense) from the following command:
 
-`grep 'fo.xml contains' /var/log/easy-export-dataset/easy-export-dataset.log | sed 's/.* - //' | sort | uniq`
+    grep 'fo.xml contains' /var/log/easy-export-dataset/easy-export-dataset.log \
+        | sed 's/.* - //' | sort | uniq
 
 An imaginary example of the filtered log illustrates the roles of the users in the downloaded dataset:
 
