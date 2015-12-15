@@ -1,0 +1,18 @@
+easy-export-dataset is intended to duplicate datasets between fedora instances for testing purposes.
+
+# export-import cycle
+
+A typical session:
+
+    easy-export-dataset easy-dataset:NN sdoNN
+    easy-ingest sdoNN
+    easy-update-solr-index -i easy-dataset:MM
+    easy-update-fs-rdb easy-dataset:MM
+
+Each command has a `--help` option, more info is available in the readme-s that accompany the code. 
+
+- Replace `NN` with the proper value of the desired dataset. `sdoNN` is the name of a directory that should not exist, choose a name that suites you.
+- The value to use for `MM` is logged by the ingest command.
+- The export command logs warnings with user-ids. These ids may not exist in the receiving repository. Either hack these values by replacing them with an ids in the receiving repository or create users with these ids. Mind the roles of the users.
+
+
