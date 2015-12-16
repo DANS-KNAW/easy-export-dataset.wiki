@@ -1,6 +1,7 @@
-The command `easy-export-dataset` is intended to duplicate datasets between fedora instances for testing purposes.
+The command `easy-export-dataset` is intended to duplicate EASY datasets between fedora instances for testing purposes.
 
-# export-import cycle
+The export-import cycle
+=======================
 
 A typical session:
 
