@@ -17,7 +17,11 @@ Each command has a `--help` option, the same information and more is available i
 - The value to use for `MM` is logged by the ingest command.
 - update-solr makes the new dataset appear in search results, update-fs-rdb makes the files visible.
 
-The export command logs warnings with user-ids. These ids may not exist in the receiving repository. Either hack these values by replacing them with ids in the receiving repository or create users with these ids. Some of these user ids may be logged at the start of the export that rolled off your screen. You can retrieve them from the daily log file. Note that this log file also includes results from previous sessions on the same day, in that case your might want to drop the filters (sed strips the timestamps, with timestamps sort and uniq make no sense) from the following command:
+
+User ids
+========
+
+The export command logs warnings with user-ids. These ids may not exist in the receiving repository. Either hack these values by replacing them with ids in the receiving repository or create users with these ids. Some of these user ids may roll off your screen, for example downloaders and file owners. You can retrieve them from the daily log file. Note that this log file also includes results from previous sessions on the same day, in that case your might want to drop the filters (sed strips the timestamps, with timestamps sort and uniq make no sense) from the following command:
 
     grep 'fo.xml contains' /var/log/easy-export-dataset/easy-export-dataset.log \
         | sed 's/.* - //' | sort | uniq
@@ -31,3 +35,19 @@ An imaginary example of the filtered log illustrates the roles of the users in t
       fo.xml contains requesterId: POTENTIALDOWNLOADER
       fo.xml contains user-id: DOWNLOADER
       fo.xml contains user-id: OTHERDDOWNLOADER
+
+
+Identifiers
+===========
+
+After ingestion the duplicated dataset may still have references to the original dataset. For example in RELS-EXT:
+
+    <itemID rdf:parseType="Literal">oai:easy.dans.knaw.nl:easy-dataset:300</itemID>
+    <hasPid rdf:parseType="Literal">urn:nbn:nl:ui:13-bcm-eps</hasPid>
+
+and in EMD
+
+    <dc:identifier eas:scheme="AIP_ID">twips.dans.knaw.nl-7326384692708777784-1228583223913</dc:identifier>
+    <dc:identifier>P1804</dc:identifier><dc:identifier eas:identification-system="http://www.persistent-identifier.nl" eas:scheme="PID">urn:nbn:nl:ui:13-bcm-eps</dc:identifier>
+    <dc:identifier eas:scheme="DMO_ID">easy-dataset:300</dc:identifier>
+    <dc:identifier eas:identification-system="http://dx.doi.org" eas:scheme="DOI">10.5072/dans-xpa-uw47</dc:identifier>
