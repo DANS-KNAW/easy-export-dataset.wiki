@@ -21,7 +21,7 @@ Each command has a `--help` option, the same information and more is available i
 User ids
 ========
 
-The export command logs warnings with user-ids. These ids may not exist in the receiving repository. Either hack these values by replacing them with ids in the receiving repository or create users with these ids. Some of these user ids may roll off your screen, for example downloaders and file owners. You can retrieve them from the daily log file. Note that this log file also includes results from previous sessions on the same day, in that case your might want to drop the filters (sed strips the timestamps, with timestamps sort and uniq make no sense) from the following command:
+The export command logs warnings with user-ids. These ids may not exist in the receiving repository. Either hack these values by replacing them with ids in the receiving repository or create users with these ids. Some of these user ids may roll off your screen, for example downloaders and file owners. You can retrieve them from the daily log file. Note that this log file also includes results from previous sessions on the same day, in that case you might want to drop the filters (sed strips the timestamps, with timestamps sort and uniq make no sense) from the following command:
 
     grep 'fo.xml contains' /var/log/easy-export-dataset/easy-export-dataset.log \
         | sed 's/.* - //' | sort | uniq
@@ -51,3 +51,30 @@ and in EMD
     <dc:identifier>P1804</dc:identifier><dc:identifier eas:identification-system="http://www.persistent-identifier.nl" eas:scheme="PID">urn:nbn:nl:ui:13-bcm-eps</dc:identifier>
     <dc:identifier eas:scheme="DMO_ID">easy-dataset:300</dc:identifier>
     <dc:identifier eas:identification-system="http://dx.doi.org" eas:scheme="DOI">10.5072/dans-xpa-uw47</dc:identifier>
+
+Roundtrip Test
+==============
+
+Comparing the export of an ingested export you have to wade through some noise:
+- the names of the folders are different because of new IDs
+- for a small dataset you can rename these folders before executing a `diff -r`
+- within the cfg.json files you will still see the different IDs 
+- many dates are different
+- attributes might be ordered differently
+- we don't care about download histories yet
+
+One significant difference remains: files lack a label in the exported cfg.json
+
+Cause: the ingest does not fill in the labels in the foXML of files and folders. The label is available in
+
+    <foxml:property NAME="info:fedora/fedora-system:def/model#label" VALUE="geinterviewde.jpg"/>
+
+but not in the ingested dataset
+
+    <foxml:datastreamVersion ID="EASY_FILE.0" LABEL=""                  CREATED="2015-12-14T12:37:08.022Z" MIMETYPE="image/jpeg" SIZE="36586">
+
+as it was in the original datset
+
+    <foxml:datastreamVersion ID="EASY_FILE.1" LABEL="geinterviewde.jpg" CREATED="2015-08-28T22:34:33.370Z" MIMETYPE="image/jpeg" SIZE="36586">
+
+
