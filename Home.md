@@ -67,14 +67,20 @@ One significant difference remains: files lack a label in the exported cfg.json
 
 Cause: the ingest does not fill in the labels in the foXML of files and folders. The label is available in
 
-    <foxml:property NAME="info:fedora/fedora-system:def/model#label" VALUE="geinterviewde.jpg"/>
+    <foxml:property NAME="info:fedora/fedora-system:def/model#label" 
+                    VALUE="geinterviewde.jpg"/>
 
 but not in the ingested dataset
 
-    <foxml:datastreamVersion ID="EASY_FILE.0" LABEL=""                  CREATED="2015-12-14T12:37:08.022Z" MIMETYPE="image/jpeg" SIZE="36586">
+    <foxml:datastreamVersion ID="EASY_FILE.0" LABEL=""                  
+                             CREATED="2015-12-14T12:37:08.022Z" 
+                             MIMETYPE="image/jpeg" SIZE="36586">
 
 as it was in the original datset
 
-    <foxml:datastreamVersion ID="EASY_FILE.1" LABEL="geinterviewde.jpg" CREATED="2015-08-28T22:34:33.370Z" MIMETYPE="image/jpeg" SIZE="36586">
+    <foxml:datastreamVersion ID="EASY_FILE.1" 
+                             LABEL="geinterviewde.jpg" 
+                             CREATED="2015-08-28T22:34:33.370Z" MIMETYPE="image/jpeg" 
+                             SIZE="36586">
 
 
