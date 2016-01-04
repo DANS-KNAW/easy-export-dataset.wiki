@@ -48,9 +48,12 @@ After ingestion the duplicated dataset may still have references to the original
 and in EMD
 
     <dc:identifier eas:scheme="AIP_ID">twips.dans.knaw.nl-7326384692708777784-1228583223913</dc:identifier>
-    <dc:identifier>P1804</dc:identifier><dc:identifier eas:identification-system="http://www.persistent-identifier.nl" eas:scheme="PID">urn:nbn:nl:ui:13-bcm-eps</dc:identifier>
+    <dc:identifier>P1804</dc:identifier>
+    <dc:identifier eas:identification-system="http://www.persistent-identifier.nl" 
+                   eas:scheme="PID">urn:nbn:nl:ui:13-bcm-eps</dc:identifier>
     <dc:identifier eas:scheme="DMO_ID">easy-dataset:300</dc:identifier>
-    <dc:identifier eas:identification-system="http://dx.doi.org" eas:scheme="DOI">10.5072/dans-xpa-uw47</dc:identifier>
+    <dc:identifier eas:identification-system="http://dx.doi.org" 
+                   eas:scheme="DOI">10.5072/dans-xpa-uw47</dc:identifier>
 
 Roundtrip Test
 ==============
