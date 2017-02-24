@@ -12,6 +12,7 @@ A typical session:
 
 Each command has a `--help` option, the same information and more is available in the readme documents that accompany the code on their github home pages. 
 
+- When importing a dataset from the production environment into the test environment, change the DOI prefix to the test-DOI prefix 10.5072 
 - The installed file `/opt/easy-export-dataset/cfg/application.properties` configures the default source repository, the help info shows how to overrule these defaults on the command line.
 - Replace `NN` with the value of the desired dataset. `sdoNN` is the name of a directory that should not exist, choose a name that suites you.
 - The value to use for `MM` is logged by the ingest command.
